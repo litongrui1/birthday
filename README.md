@@ -4,25 +4,25 @@
 
 ## 打开
 
-- 微信 / 手机公网：<https://hearts-neighbors-protocols-pepper.trycloudflare.com/>
-- 电脑：<http://127.0.0.1:8765/>
-- 同一 Wi-Fi 手机：<http://192.168.3.19:8765/>
+永久地址（GitHub Pages 托管，电脑关机也能开，微信内置浏览器可直接打开）：
 
-公网链接由本机的 cloudflared 快速隧道提供：电脑、本地静态服务和 cloudflared 进程都要保持运行；电脑重启或隧道重连后域名会变，需要重新发一次链接。重新生成地址：
+<https://litongrui1.github.io/birthday/>
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\_tools\start-public.ps1
-```
+本地预览：<http://127.0.0.1:8765/>，在本目录运行 `python -m http.server 8765 --bind 0.0.0.0` 即可。
 
-新地址会打印到控制台，并写入 `_tools\public-url.txt`。
+站点已加 `noindex` 元标签和 `robots.txt`，搜索引擎不会收录；但仓库是公开的，源码在 <https://github.com/litongrui1/birthday>。
 
 微信内置浏览器不允许自动播放音频，进入正文后需点右上角的音符按钮才会响起 BGM。
 
-如果服务停止，在本目录运行：
+## 更新线上版本
+
+改完本地文件后，在工作区根目录运行（需要 `repo` 权限的 GitHub token）：
 
 ```powershell
-python -m http.server 8765 --bind 0.0.0.0
+powershell -ExecutionPolicy Bypass -File .\_tools\deploy-pages.ps1 -Owner litongrui1 -Token <你的 token>
 ```
+
+脚本会覆盖上传全部文件并触发 Pages 重新构建，约 1–3 分钟后生效。
 
 ## 内容
 
