@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="theme-color" content="#f7f0e6">
+  <meta name="description" content="一月二十七日，写给十八岁的小侯：一封迟到的道歉，一次认真的重新开始。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>致小侯 · 01.27 十八岁生日快乐</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body class="locked">
+
+  <div class="paper-bg" aria-hidden="true">
+    <span class="wash wash-a"></span>
+    <span class="wash wash-b"></span>
+    <span class="wash wash-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e5c89d"/>
+        <stop offset=".5" stop-color="#b98a52"/>
+        <stop offset="1" stop-color="#d9b98c"/>
+      </linearGradient>
+      <symbol id="sprig" viewBox="0 0 120 180">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M60 176C60 120 58 64 62 10"/>
+          <path d="M61 145c-18-8-30-22-32-40 18 2 30 14 32 40Z"/>
+          <path d="M61 145c17-9 27-23 28-41-16 3-27 15-28 41Z"/>
+          <path d="M60 112c-14-6-23-17-25-31 14 2 23 12 25 31Z"/>
+          <path d="M60 112c14-7 22-18 23-32-13 3-22 13-23 32Z"/>
+          <path d="M61 82c-11-5-18-13-20-24 11 1 18 9 20 24Z"/>
+          <path d="M61 82c11-6 17-14 18-25-10 2-17 10-18 25Z"/>
+          <path d="M62 52c-7-4-11-9-12-17 7 1 11 7 12 17Z"/>
+          <path d="M62 52c7-4 10-10 11-17-6 2-10 8-11 17Z"/>
+        </g>
+      </symbol>
+      <symbol id="sparkle" viewBox="0 0 24 24">
+        <path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12C7.5 10.2 11.1 6.6 12 0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="noteIcon" viewBox="0 0 24 24">
+        <path d="M9 18.5A3.2 3.2 0 1 1 6.8 15H9V4.6c0-.5.3-.9.8-1l8.6-1.8c.6-.1 1.1.3 1.1.9v11.9a3.2 3.2 0 1 1-2.2-3V6.2L9 7.8v10.7Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="flameIcon" viewBox="0 0 24 24">
+        <path d="M12 2c1.2 4.4-3.2 5.6-3.2 9.2 0 1.3.8 2.3 1.8 2.7-.2-2.3 1.2-3.7 2.4-4.9 2.2 2.3 3.6 4.3 3.6 6.8A6.6 6.6 0 0 1 12 22a6.6 6.6 0 0 1-6.6-6.6C5.4 9.7 10.3 8.1 12 2Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="closeIcon" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="dragIcon" viewBox="0 0 24 24">
+        <path d="M8 9V6.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V10m0-2a1.5 1.5 0 0 1 3 0v5.2c0 4-2.6 6.8-6.5 6.8-2.6 0-4.2-1.3-5.4-3.4L3.6 12a1.5 1.5 0 0 1 2.6-1.5L8 13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 5 1 7m0 0 2 2M1 7h5M21 5l2 2m0 0-2 2m2-2h-5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 开场邀请函 -->
+  <section class="intro" id="intro" aria-label="生日邀请函">
+    <div class="intro-frame" aria-hidden="true"></div>
+    <svg class="intro-sprig sprig-left" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="intro-sprig sprig-right" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="intro-inner">
+      <p class="intro-kicker">A LITTLE CELEBRATION · 01.27</p>
+
+      <button class="intro-envelope" id="introEnvelope" type="button" aria-label="打开邀请函">
+        <span class="env-back"></span>
+        <span class="env-letter">
+          <small>TO</small>
+          <b id="envName">小侯</b>
+          <em>01.27</em>
+          <i aria-hidden="true">✦</i>
+        </span>
+        <span class="env-front"></span>
+        <span class="env-address">
+          <small>TO</small>
+          <b id="envAddressName">小侯</b>
+          <em>01.27</em>
+        </span>
+        <span class="env-stamp" aria-hidden="true">18</span>
+        <span class="env-flap"></span>
+        <span class="env-seal">18</span>
+      </button>
+
+      <h1 class="intro-title">致 <em id="introName">小侯</em></h1>
+      <p class="intro-sub">一月二十七日，是我漫长冬天里最期待的一天</p>
+
+      <button class="btn btn-wine open-btn" id="openBtn" type="button">
+        <span>拆开这封邀请函</span>
+        <svg aria-hidden="true"><use href="#sparkle"/></svg>
+      </button>
+
+      <p class="intro-hint"><span></span>建议开启声音 · The Way I Still Love You<span></span></p>
+    </div>
+    <p class="intro-foot">MADE WITH LOVE · FOR XIAO HOU</p>
+  </section>
+
+  <!-- 主页面 -->
+  <main class="world" id="world" aria-hidden="true">
+    <header class="topbar">
+      <a class="brand" href="#hero" aria-label="回到顶部">
+        <span class="brand-mark">侯</span>
+        <span class="brand-text">XIAO HOU<small>01.27 · EIGHTEEN</small></span>
+      </a>
+      <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="播放 BGM：Reynard Silva《The Way I Still Love You》">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg class="music-note" aria-hidden="true"><use href="#noteIcon"/></svg>
+        <span class="music-label">BGM</span>
+      </button>
+    </header>
+
+    <!-- 首页 -->
+    <section class="hero" id="hero">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">HAPPY BIRTHDAY · JANUARY 27</p>
+          <h1 class="hero-title reveal">
+            <span class="hero-script">Happy Birthday</span>
+            <span class="hero-name" id="heroName">小侯</span><span class="hero-comma">，</span>
+            <span class="hero-age">十八岁快乐</span>
+          </h1>
+          <p class="hero-sub reveal">冬天还没过去，你已经长成了<br>很亮、很自由的人。</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-wine" href="#letter">先读一封信</a>
+            <a class="btn btn-outline" href="#cake">去看生日蛋糕 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero-poster reveal" aria-hidden="true">
+          <div class="poster-arch">
+            <span class="poster-top">JANUARY 27</span>
+            <span class="poster-script">Happy<br>Birthday</span>
+            <span class="poster-18">18</span>
+            <span class="poster-name">小侯</span>
+            <svg class="poster-sprig"><use href="#sprig"/></svg>
+            <span class="poster-bottom">TO THE GIRL WHO SHINES</span>
+          </div>
+          <span class="poster-seal">18</span>
+          <span class="poster-pin pin-a"></span>
+          <span class="poster-pin pin-b"></span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#letter" aria-label="向下浏览">
+        <span>向下 · 开启惊喜</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- 信 -->
+    <section class="section letter-section" id="letter">
+      <div class="section-head reveal">
+        <span class="section-no">01</span>
+        <p class="section-kicker">A LETTER FOR YOU</p>
+        <h2>写给十八岁的小侯</h2>
+        <span class="section-ornament" aria-hidden="true"></span>
+      </div>
+
+      <div class="letter-wrap reveal">
+        <div class="letter-shadow" aria-hidden="true"></div>
+        <article class="letter-card">
+          <span class="letter-corner lc-tl" aria-hidden="true"></span>
+          <span class="letter-corner lc-tr" aria-hidden="true"></span>
+          <span class="letter-corner lc-bl" aria-hidden="true"></span>
+          <span class="letter-corner lc-br" aria-hidden="true"></span>
+          <div class="letter-topline">TO XIAO HOU · BORN ON 01.27</div>
+          <div class="letter-body" id="letterBody" aria-live="polite"></div>
+          <div class="letter-sign">
+            <span id="letterSign">那个喜欢了你很多年的人</span>
+            <small>01.27 · 生日快乐</small>
+          </div>
+          <span class="wax-seal" aria-hidden="true"><b>18</b></span>
+          <span class="letter-tape tape-a" aria-hidden="true"></span>
+          <span class="letter-tape tape-b" aria-hidden="true"></span>
+        </article>
+      </div>
+      <div class="letter-actions">
+        <button class="text-btn" id="letterSkip" type="button" hidden>跳过逐字 · 直接阅读</button>
+        <button class="text-btn" id="replayLetter" type="button">再读一遍 <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <!-- 三句话 -->
+    <section class="words-band">
+      <p class="words-kicker reveal">BEFORE I SAY HAPPY BIRTHDAY</p>
+      <div class="words-row">
+        <div class="word-item reveal">
+          <span class="word-no">01</span>
+          <h3>对不起</h3>
+          <p>为这五年里我的幼稚、固执，<br>和那些让你受过的委屈。</p>
+        </div>
+        <div class="word-item reveal">
+          <span class="word-no">02</span>
+          <h3>我在改</h3>
+          <p>不是说说而已，<br>是想用以后做给你看。</p>
+        </div>
+        <div class="word-item reveal">
+          <span class="word-no">03</span>
+          <h3>慢慢来</h3>
+          <p>你不用急着原谅，<br>也不用急着回头。</p>
+        </div>
+      </div>
+      <p class="words-foot reveal">这一次，我想先学会好好爱你，再谈以后。</p>
+    </section>
+
+    <!-- 3D 蛋糕 -->
+    <section class="section cake-section" id="cake">
+      <div class="section-head reveal">
+        <span class="section-no">02</span>
+        <p class="section-kicker">MAKE A WISH · 01.27</p>
+        <h2>许个愿吧，小侯</h2>
+        <p class="section-desc">闭上眼睛，把心愿交给烛光。它会替你送达宇宙。</p>
+      </div>
+
+      <div class="cake-stage reveal" id="cakeStage">
+        <span class="cake-glow" aria-hidden="true"></span>
+        <div class="cake-canvas" id="cakeCanvas" role="img" aria-label="一个可以用手指左右拖动旋转的三层生日蛋糕"></div>
+        <div class="cake-fallback" id="cakeFallback" hidden aria-hidden="true">
+          <svg viewBox="0 0 460 430" role="img" aria-label="三层生日蛋糕">
+            <ellipse cx="230" cy="400" rx="180" ry="18" fill="#d9c3ad" opacity=".35"/>
+            <ellipse cx="230" cy="382" rx="180" ry="22" fill="#c9a063"/>
+            <ellipse cx="230" cy="376" rx="168" ry="18" fill="#fff9f0"/>
+            <path d="M66 270v76c0 18 73 30 164 30s164-12 164-30v-76Z" fill="#f5dfcb"/>
+            <ellipse cx="230" cy="270" rx="164" ry="25" fill="#fffaf3"/>
+            <path d="M110 190v64c0 15 54 24 120 24s120-9 120-24v-64Z" fill="#efbfc9"/>
+            <ellipse cx="230" cy="190" rx="120" ry="20" fill="#fff4f3"/>
+            <path d="M155 124v52c0 12 34 19 75 19s75-7 75-19v-52Z" fill="#f8e8d7"/>
+            <ellipse cx="230" cy="124" rx="75" ry="15" fill="#fffaf3"/>
+            <g fill="#b34d63"><circle cx="176" cy="170" r="5"/><circle cx="184" cy="164" r="4"/><circle cx="190" cy="171" r="4"/><circle cx="262" cy="170" r="5"/><circle cx="270" cy="164" r="4"/><circle cx="276" cy="171" r="4"/></g>
+            <g fill="#fff8ef"><circle cx="130" cy="275" r="6"/><circle cx="158" cy="272" r="5"/><circle cx="302" cy="272" r="5"/><circle cx="330" cy="275" r="6"/><circle cx="190" cy="195" r="5"/><circle cx="270" cy="195" r="5"/></g>
+            <g fill="#c9a063"><circle cx="230" cy="200" r="2"/><circle cx="210" cy="155" r="2"/><circle cx="250" cy="155" r="2"/></g>
+            <g fill="#efbfc9" stroke="#fff6ec" stroke-width="1.6">
+              <rect x="180" y="62" width="8" height="60" rx="4"/><rect x="208" y="70" width="8" height="52" rx="4"/><rect x="236" y="56" width="8" height="66" rx="4"/><rect x="264" y="70" width="8" height="52" rx="4"/>
+            </g>
+            <g class="fallback-flames" fill="#f2a24f"><ellipse cx="184" cy="54" rx="5" ry="9"/><ellipse cx="212" cy="62" rx="5" ry="9"/><ellipse cx="240" cy="48" rx="5" ry="9"/><ellipse cx="268" cy="62" rx="5" ry="9"/></g>
+            <circle cx="184" cy="54" r="16" fill="#ffd18a" opacity=".22"/><circle cx="240" cy="48" r="16" fill="#ffd18a" opacity=".22"/>
+            <path d="M230 46v-30M206 38l48-14" stroke="#c9a063" stroke-width="2"/>
+            <text x="230" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#b34d63">18</text>
+          </svg>
+        </div>
+        <div class="drag-hint" id="dragHint">
+          <svg aria-hidden="true"><use href="#dragIcon"/></svg>
+          <span>左右拖动 · 旋转蛋糕</span>
+        </div>
+      </div>
+
+      <button class="btn btn-wine blow-btn" id="blowBtn" type="button">
+        <svg aria-hidden="true"><use href="#flameIcon"/></svg>
+        <span>吹灭蜡烛 · 许愿</span>
+      </button>
+
+      <div class="wish-bubble" id="wishBubble" role="status">
+        <span aria-hidden="true">✦</span>
+        <p>愿望已送达宇宙</p>
+        <small>它一定会实现的</small>
+      </div>
+
+      <p class="cake-hint">手指左右拖动，可以 360° 看看这个蛋糕</p>
+    </section>
+
+    <!-- 八张明信片 -->
+    <section class="section wishes-section" id="wishes">
+      <div class="section-head reveal">
+        <span class="section-no">03</span>
+        <p class="section-kicker">EIGHT LITTLE WISHES</p>
+        <h2>八个愿望，慢慢实现</h2>
+        <p class="section-desc">不贪心，只把最重要的八件事写给你。</p>
+      </div>
+      <div class="postcard-grid" id="wishGrid"></div>
+    </section>
+
+    <!-- BGM -->
+    <section class="section bgm-section" id="bgm" aria-labelledby="bgmTitle">
+      <div class="bgm-card reveal" id="bgmCard">
+        <div class="bgm-visual" aria-hidden="true">
+          <div class="vinyl"><span class="vinyl-hole"></span></div>
+          <div class="vinyl-label"><b>STILL</b><small>LOVE YOU</small></div>
+          <span class="bgm-needle"></span>
+          <div class="bgm-wave"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="bgm-copy">
+          <p class="bgm-kicker">BGM · FOR XIAO HOU</p>
+          <h2 id="bgmTitle" class="bgm-title-long">The Way I Still Love You</h2>
+          <p class="bgm-artist">REYNARD SILVA · 2014</p>
+          <blockquote class="bgm-quote">
+            <p>“我知道一切都结束了，但我无法否认——”</p>
+            <p>“我依然这样爱你。”</p>
+            <p>“是我让爱溜走了。”</p>
+            <cite>—— Reynard Silva《The Way I Still Love You》中文译意</cite>
+          </blockquote>
+          <p class="bgm-note">这几句，像极了我现在想说的话：<br>不是不爱了，是终于懂得该怎么爱了。</p>
+          <div class="bgm-actions">
+            <button class="btn btn-outline-light bgm-toggle" id="bgmToggle" type="button" aria-pressed="false">播放 BGM</button>
+            <a class="bgm-link" href="https://music.apple.com/us/album/the-way-i-still-love-you/1773692671?i=1773692737" target="_blank" rel="noopener">听完整版 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="bgm-credit">站内为官方 30 秒试听片段 · 循环播放</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三件小事 -->
+    <section class="section gifts-section" id="gifts">
+      <div class="section-head reveal">
+        <span class="section-no">04</span>
+        <p class="section-kicker">THREE LITTLE THINGS</p>
+        <h2>还有三件小事</h2>
+        <p class="section-desc">不是礼物，是我想慢慢做到的事。</p>
+      </div>
+
+      <div class="gift-row">
+        <button class="gift-card reveal" data-gift="0" type="button" aria-label="打开第一件小事">
+          <span class="mini-env env-rose" aria-hidden="true">
+            <span class="mini-env-back"></span>
+            <span class="mini-env-letter">01</span>
+            <span class="mini-env-front"></span>
+            <span class="mini-env-flap"></span>
+            <span class="mini-env-seal">✦</span>
+          </span>
+          <span class="gift-no">NO. 01</span>
+          <span class="gift-title">好好听你说话</span>
+          <span class="gift-sub">点我拆开</span>
+        </button>
+        <button class="gift-card reveal" data-gift="1" type="button" aria-label="打开第二件小事">
+          <span class="mini-env env-sage" aria-hidden="true">
+            <span class="mini-env-back"></span>
+            <span class="mini-env-letter">02</span>
+            <span class="mini-env-front"></span>
+            <span class="mini-env-flap"></span>
+            <span class="mini-env-seal">✦</span>
+          </span>
+          <span class="gift-no">NO. 02</span>
+          <span class="gift-title">说到做到</span>
+          <span class="gift-sub">点我拆开</span>
+        </button>
+        <button class="gift-card reveal" data-gift="2" type="button" aria-label="打开第三件小事">
+          <span class="mini-env env-gold" aria-hidden="true">
+            <span class="mini-env-back"></span>
+            <span class="mini-env-letter">03</span>
+            <span class="mini-env-front"></span>
+            <span class="mini-env-flap"></span>
+            <span class="mini-env-seal">✦</span>
+          </span>
+          <span class="gift-no">NO. 03</span>
+          <span class="gift-title">重新认识</span>
+          <span class="gift-sub">点我拆开</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 最后一页 -->
+    <section class="finale" id="finale">
+      <div class="finale-inner">
+        <p class="finale-kicker reveal">THE LAST PAGE · 01.27</p>
+        <h2 class="finale-title reveal">这份心意，<br><em>你愿意收下吗？</em></h2>
+        <p class="finale-sub reveal">里面装着一句迟到的对不起，<br>一个正在改变的我，和一次不催促的重新开始。</p>
+
+        <p class="spring-line reveal">Can we still fall in love this spring?</p>
+        <p class="spring-cn reveal">这个春天，我们还能重新相爱吗？</p>
+
+        <div class="accept-card reveal" id="acceptCard">
+          <div class="accept-form" id="acceptForm">
+            <span class="accept-stamp" aria-hidden="true">FOR<br>XIAO HOU</span>
+            <span class="accept-icon" aria-hidden="true">
+              <svg viewBox="0 0 84 84" fill="none">
+                <rect x="16" y="35" width="52" height="34" rx="5" stroke="url(#goldGrad)" stroke-width="1.4"/>
+                <rect x="10" y="24" width="64" height="14" rx="3" stroke="url(#goldGrad)" stroke-width="1.4"/>
+                <path d="M42 24v45" stroke="url(#goldGrad)" stroke-width="1.4"/>
+                <path d="M42 24C31 7 15 17 30 24M42 24c11-17 27-7 12 0" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M42 58c-7-6-12-10-12-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 5-3 8-10 15Z" fill="#b34d63" opacity=".8"/>
+              </svg>
+            </span>
+            <p class="accept-kicker">A SINCERE GIFT</p>
+            <h3>不用急着回答，<br>先收下这份心意就好。</h3>
+            <div class="accept-actions">
+              <button class="btn btn-wine accept-yes" id="acceptYes" type="button">愿意收下</button>
+              <button class="btn btn-outline accept-no" id="acceptNo" type="button">再想想</button>
+            </div>
+            <p class="accept-note" id="acceptNote" aria-live="polite">P.S. 另一个按钮好像有自己的想法。</p>
+          </div>
+
+          <div class="accept-receipt" id="acceptReceipt" hidden tabindex="-1" aria-hidden="true" aria-live="polite">
+            <p class="receipt-kicker">A SINCERE GIFT · NO. 018</p>
+            <h3>心意签收成功</h3>
+            <p class="receipt-to">签收人 · <strong id="receiptName">小侯</strong></p>
+            <span class="receipt-divider" aria-hidden="true"><i>✦</i></span>
+            <p class="receipt-content">
+              一句迟到的对不起<br>
+              一个正在改变的我<br>
+              一次不催促的重新开始
+            </p>
+            <p class="receipt-valid">签收日期 · 一月二十七日</p>
+            <p class="receipt-message">
+              接下来的路，你慢慢走，我慢慢改。<br>
+              <strong>十八岁生日快乐，小侯。</strong>
+            </p>
+            <p class="receipt-sign">那个喜欢了你很多年的人</p>
+            <span class="receipt-stamp" aria-hidden="true">已签收<small>SINCERE · 18</small></span>
+            <span class="receipt-seal" aria-hidden="true">18</span>
+          </div>
+        </div>
+      </div>
+      <div class="petal-rain" id="petalRain" aria-hidden="true"></div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-mark">侯</span>
+      <p>HAPPY BIRTHDAY · 01.27 · 愿你此生尽兴，赤诚善良</p>
+      <span class="footer-line"></span>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" type="button" aria-label="关闭" data-close>
+        <svg aria-hidden="true"><use href="#closeIcon"/></svg>
+      </button>
+      <p class="modal-kicker" id="modalKicker">A LITTLE THING</p>
+      <h3 id="modalTitle">小事</h3>
+      <div class="modal-body" id="modalBody"></div>
+      <p class="modal-code" id="modalCode">NO. 001</p>
+      <span class="modal-seal" aria-hidden="true">18</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgmAudio"
+         src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/96/6a/d7966a3b-d066-343c-fd56-da4a5332a1ca/mzaf_12733622594580748082.plus.aac.p.m4a"
+         loop preload="auto" playsinline hidden></audio>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
